@@ -192,14 +192,14 @@ importers:
   .:
     dependencies:
       get-promisable-result:
-        specifier: ^2.1.0
-        version: 2.1.0
+        specifier: ^2.1.1
+        version: 2.1.1
       home-assistant-javascript-templates:
-        specifier: 9.0.0
-        version: 9.0.0(get-promisable-result@2.1.0)
+        specifier: 9.0.1
+        version: 9.0.1(get-promisable-result@2.1.1)
       home-assistant-query-selector:
         specifier: 7.0.0
-        version: 7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.0))
+        version: 7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.1))
       home-assistant-styles-manager:
         specifier: 4.1.2
         version: 4.1.2
@@ -1023,8 +1023,8 @@ packages:
     resolution: {integrity: sha512-pjzuKtY64GYfWizNAJ0fr9VqttZkNiK2iS430LtIHzjBEr6bX8Am2zm4sW4Ro5wjWW5cAlRL1qAMTcXbjNAO2Q==}
     engines: {node: '>=8.0.0'}
 
-  get-promisable-result@2.1.0:
-    resolution: {integrity: sha512-r5wklp/XnLxMhjCZxD7/5Jo6drLivLTRqNPC7+r+4FsW4ovOPvgZwednygqKoWUgts1RRHNU9OUorVR2wl9XLQ==}
+  get-promisable-result@2.1.1:
+    resolution: {integrity: sha512-0ttkTa0pmAq5p0+/UajXVnUXp03JuU0UMLLhRdNn0nj/s/t5hEfZbalg6rv2dx8PsBuuyrkeuSpxR4RZ3JzkKQ==}
 
   glob-parent@6.0.2:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
@@ -1061,10 +1061,10 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  home-assistant-javascript-templates@9.0.0:
-    resolution: {integrity: sha512-eWfG2NHCoRWcL4WiAMR4D6rMCdVkAhRXcM67Y9GlCEV8fWpir4644AZhVNE03DOsF5KV5P/vzeMWsEBmRTAENA==}
+  home-assistant-javascript-templates@9.0.1:
+    resolution: {integrity: sha512-xTlKR0f8HJj9kSlsZd9uJm+MfGlJtUfQ3q6HkLUU3cMLae45R133DeNtv7WGutKCu1wUxpCrTdL23cLepP0JLw==}
     peerDependencies:
-      get-promisable-result: ^2.1.0
+      get-promisable-result: ^2.1.1
 
   home-assistant-query-selector@7.0.0:
     resolution: {integrity: sha512-YYp71/DUESDAnV1oYajxAmO5KaKRn5Ky9zLwqF9j2/B1xMJt+kO53+RDw0W69hGH+3BRnJEWTd9ZqSqurIX9QQ==}
@@ -2330,7 +2330,7 @@ snapshots:
 
   get-package-type@0.1.0: {}
 
-  get-promisable-result@2.1.0: {}
+  get-promisable-result@2.1.1: {}
 
   glob-parent@6.0.2:
     dependencies:
@@ -2365,13 +2365,13 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  home-assistant-javascript-templates@9.0.0(get-promisable-result@2.1.0):
+  home-assistant-javascript-templates@9.0.1(get-promisable-result@2.1.1):
     dependencies:
-      get-promisable-result: 2.1.0
+      get-promisable-result: 2.1.1
 
-  home-assistant-query-selector@7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.0)):
+  home-assistant-query-selector@7.0.0(shadow-dom-selector@6.2.3(get-promisable-result@2.1.1)):
     dependencies:
-      shadow-dom-selector: 6.2.3(get-promisable-result@2.1.0)
+      shadow-dom-selector: 6.2.3(get-promisable-result@2.1.1)
 
   home-assistant-styles-manager@4.1.2: {}
 
@@ -2726,9 +2726,9 @@ snapshots:
 
   set-blocking@2.0.0: {}
 
-  shadow-dom-selector@6.2.3(get-promisable-result@2.1.0):
+  shadow-dom-selector@6.2.3(get-promisable-result@2.1.1):
     dependencies:
-      get-promisable-result: 2.1.0
+      get-promisable-result: 2.1.1
 
   shebang-command@2.0.0:
     dependencies:
