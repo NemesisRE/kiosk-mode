@@ -75,7 +75,12 @@ class KioskMode implements KioskModeRunner {
 			throwWarnings: false
 		});
 
-		const selector = new HAQuerySelector();
+		// A dashboard loaded within the default threshold (450 ms) of the previous one would
+		// be ignored, leaving the options applied to the previous dashboard's elements. The iOS
+		// app's "Open Page" shortcut does this: it loads the default dashboard, then navigates.
+		const selector = new HAQuerySelector({
+			eventThreshold: 0
+		});
 
 		selector.addEventListener(HAQuerySelectorEvent.ON_LISTEN, async (event) => {
 
