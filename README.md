@@ -9,23 +9,22 @@
 
 [![Home Assistant Nightly Beta Tests](https://github.com/NemesisRE/kiosk-mode/actions/workflows/ha-beta-tests.yaml/badge.svg)](https://github.com/NemesisRE/kiosk-mode/actions/workflows/ha-beta-tests.yaml)
 
-Hides the header and/or sidebar drawer in [Home Assistant](https://www.home-assistant.io/) lovelace dashboards.
+Shows or hide the header, the sidebar and many other elements in [Home Assistant](https://www.home-assistant.io/) lovelace dashboards.
 
 ![image](example.png)
 
 # Installation
 
-**Follow only one of two installation methods below, HACS or Manually:**
-
 >If you want to learn how to install and set some basic configurations in `kiosk-mode` through a video, check the [next one](https://youtu.be/G3lT4zgjER8) from [@smarthomejunkie](https://github.com/smarthomejunkie).
 
 > [!IMPORTANT]
->If you have `Home Assistant` `2026.10.1` or greater installed, the minimum compatible version that you can install is `Kiosk Mode` `v15.0.0`.
+>If you have `Home Assistant` `2026.12.0` or greater installed, the minimum compatible version that you can install is `Kiosk Mode` `v16.0.0`.
 >
 ><details>
 ><summary><b>Previous Home Assistant versions</b></summary>
 ><br>
 >
+>* If you are in a `Home Assistant` version between `2026.10.1` and `2026.11.3`, the latest compatible version that you can install is `v15.0.0`.
 >* If you are in a `Home Assistant` version between `2026.6.0` and `2026.10.0`, the latest compatible version that you can install is `v14.2.1`.
 >* If you are in a `Home Assistant` version between `2026.4.0` and `2026.5.4`, the latest compatible version that you can install is `v13.1.0`.
 >* If you are in a `Home Assistant` version between `2026.3.0` and `2026.3.4`, the latest compatible version that you can install is `v11.0.0`.
@@ -34,8 +33,47 @@ Hides the header and/or sidebar drawer in [Home Assistant](https://www.home-assi
 >
 ></details>
 
+> [!CAUTION]
+> Follow **only one** of the available installation methods.
+
 <details>
-  <summary><b>Installation through HACS</b></summary>
+  <summary><b>Installation through Marketplace (recommended)</b></summary>
+
+  <br>
+
+  > Beginning with Home Assistant 2026.11.0, HACS was integrated into Home Assistant as the [Marketplace](https://www.home-assistant.io/integrations/marketplace/). Read [the announcement](https://www.home-assistant.io/blog/2026/11/04/release-202611/#welcome-to-the-marketplace).
+
+#### Go to the plugin's page
+
+  If you have not disabled the [My Home Assistant integration](https://www.home-assistant.io/integrations/my/), just click on [this link](https://my.home-assistant.io/redirect/marketplace_repository/?owner=NemesisRE&repository=kiosk-mode&category=plugin) to go to the plugin's page, otherwise follow the next steps:
+
+  1. Go to `Settings`
+  2. Go to `Marketplace`
+  3. Search for `kiosk-mode` and click on it
+
+#### Install the plugin
+
+  1. On the plugin page, click on the `Install` button
+  2. Click on `Install` in the more-info dialog
+  3. If you are using `YAML` mode or if `Marketplace` doesn't automatically add it, you'll need to add the resource manually:
+
+Go to your [configuration.yaml](https://www.home-assistant.io/docs/configuration/) file and add the url of the plugin as an [extra_module_url](https://www.home-assistant.io/integrations/frontend/#extra_module_url):
+
+```yaml
+frontend:
+  extra_module_url:
+    - /local/community/kiosk-mode/kiosk-mode.js
+```
+
+<br>
+</details>
+
+<details>
+  <summary><b>Installation through HACS (deprecated)</b></summary>
+
+<br>
+
+>If you are not already in Home Assistant `2026.11.0`, then the [Marketplace](https://www.home-assistant.io/integrations/marketplace/) is not integrated into your Home Assistant version and you would need to install the plugin through [HACS](https://hacs.xyz/).
 
 #### Go to the HACS plugin's page
 
@@ -93,15 +131,17 @@ frontend:
 
 <br/>
 
-*If you have trouble installing please [read this guide](https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins)*
+> [!TIP]
+> If you have trouble installing please [read this guide](https://github.com/thomasloven/hass-config/wiki/Lovelace-Plugins)
 
 ## Important Info
 
-* Since Home Assistant `2023.12.0` it is possible to access the raw config of a "Default dashboard" controlled by Home Assistant. It is important to remark that any configuration that you add to these kinds of dashboards will be ignored so `kiosk-mode` will not be able to read it. You need to create a "New dashboard from scratch" controlled by you to make it work with `kiosk-mode`.
-* If you need to disable Kiosk-Mode temporarily add `?disable_km` to the end of your URL.
-* Config is placed in the root of your Lovelace config: `kiosk_mode:` should not be indented & is per dashboard.
-* If you want the same settings on other dashboards you'll need to repeat the config on those dashboards as well.
-* Refresh page after config changes.
+> [!IMPORTANT]
+> * Since Home Assistant `2023.12.0` it is possible to access the raw config of a "Default dashboard" controlled by Home Assistant. It is important to remark that any configuration that you add to these kinds of dashboards will be ignored so `kiosk-mode` will not be able to read it. You need to create a "New dashboard from scratch" controlled by you to make it work with `kiosk-mode`.
+> * If you need to disable Kiosk-Mode temporarily add `?disable_km` to the end of your URL.
+> * Config is placed in the root of your Lovelace config: `kiosk_mode:` should not be indented & is per dashboard.
+> * If you want the same settings on other dashboards you'll need to repeat the config on those dashboards as well.
+> * Refresh page after config changes.
 
 ## Simple config example
 
@@ -113,13 +153,15 @@ kiosk_mode:
   hide_sidebar: '{{ is_state("input_boolean.hide_sidebar", "on") }}'
 views:
 ```
-*Note: `views:` is added in the example above to show where `kiosk_mode:` should be placed in your Lovelace config*<br><br>
+> [!NOTE]
+> `views:` is added in the example above to show where `kiosk_mode:` should be placed in your Lovelace config
 
 ## Config Options
 
 All the options, excluding `debug_template`, can be set as a boolean and all of them are `false` by default. Excluding `ignore_mobile_settings` and `ignore_disable_km`, all the options can be set as a [JavaScript](#javascript-templates) or a [Jinja](#jinja-templates) template that returns a boolean.
 
->**Note:** If you set the option as a string but it is not a valid [JavaScript](#javascript-templates) or [Jinja](#jinja-templates) template, the library will throw an error. If you set a `JavaScript` or a `Jinja` template and it doesn't return a boolean, the option will be set as false and a warning will be thrown.
+> [!WARNING]
+> If you set the option as a string but it is not a valid [JavaScript](#javascript-templates) or [Jinja](#jinja-templates) template, the library will throw an error. If you set a `JavaScript` or a `Jinja` template and it doesn't return a boolean, the option will be set as false and a warning will be thrown.
 
 | Config Option                                        | Description |
 |:-----------------------------------------------------|:------------|
@@ -169,17 +211,18 @@ All the options, excluding `debug_template`, can be set as a boolean and all of 
 
 <br/>
 
-><sup>1</sup> Take into account that swipe gesture to open the sidebar was removed from Home Assistant in version 2023.4, if you hide the header or the sidebar menu icon, you will not have any way to access the sidebar natively in a browser.
+> [!NOTE]
+> <sup>1</sup> Take into account that swipe gesture to open the sidebar was removed from Home Assistant in version 2023.4, if you hide the header or the sidebar menu icon, you will not have any way to access the sidebar natively in a browser.
 >
-><sup>2</sup> These elements are not clickable if the account is not an admin account.
+> <sup>2</sup> These elements are not clickable if the account is not an admin account.
 >
-><sup>3</sup> These elements are not visible by default if the account is not an admin account.
+> <sup>3</sup> These elements are not visible by default if the account is not an admin account.
 >
-><sup>4</sup> These options should be booleans. If you try to set them as a [JavaScript](#javascript-templates) or a [Jinja](#jinja-templates) template, an error will be thrown.
+> <sup>4</sup> These options should be booleans. If you try to set them as a [JavaScript](#javascript-templates) or a [Jinja](#jinja-templates) template, an error will be thrown.
 >
-><sup>5</sup> This option only works if it is placed inside [admin_settings](#admin_settings), [non_admin_settings](#non_admin_settings) or [user_settings](#user_settings). It will not have any effect if it is placed inside [mobile_settings](#mobile_settings).
+> <sup>5</sup> This option only works if it is placed inside [admin_settings](#admin_settings), [non_admin_settings](#non_admin_settings) or [user_settings](#user_settings). It will not have any effect if it is placed inside [mobile_settings](#mobile_settings).
 >
-><sup>6</sup> These options will not change anything in the UI. They will log messages in the browser console.
+> <sup>6</sup> These options will not change anything in the UI. They will log messages in the browser console.
 
 <br/>
 
@@ -294,7 +337,8 @@ All the options, excluding `debug_template`, can be set as a boolean and all of 
 
 Most of the config options admit templates. `kiosk-mode` admits two templating systems, [JavaScript templates](#javascript-templates) or [Jinja templates](#jinja-templates). `JavaScript` templates are processed faster because the rendering is done in client side, `Jinja` templates need to perform a [websocket call] to receive the template result, but in general you should not notice many differences between the two in terms of performance. The main difference between the two templating systems (apart from the syntax) is that `JavaScript` can access client side data like DOM APIs meanwhile `Jinja` templates are almost agnostic to the device in which `Home Assistant` is being executed.
 
->**Note:** Regardless of the template system that you use, remember that the template must return a `boolean`, if it doesn't return a boolean it will be ignored.
+> [!IMPORTANT]
+> Regardless of the template system that you use, remember that the template must return a `boolean`, if it doesn't return a boolean it will be ignored.
 
 ### JavaScript templates
 
@@ -312,7 +356,8 @@ kiosk_mode:
   hide_sidebar: '[[[ is_state("input_boolean.hide_sidebar", "on") ]]]'
 ```
 
->Note: `kiosk-mode` uses [Home Assistant Javascript Templates] for the `JavaScript` templating system. To know all the objects, variables and methods available in the `JavaScript` templates, consult the [proper section](https://github.com/elchininet/home-assistant-javascript-templates?tab=readme-ov-file#objects-and-methods-available-in-the-templates) in the repository.
+> [!NOTE]
+> `kiosk-mode` uses [Home Assistant Javascript Templates] for the `JavaScript` templating system. To know all the objects, variables and methods available in the `JavaScript` templates, consult the [proper section](https://github.com/elchininet/home-assistant-javascript-templates?tab=readme-ov-file#objects-and-methods-available-in-the-templates) in the repository.
 
 ### Jinja templates
 
@@ -478,7 +523,8 @@ You save settings in a devices cache by using the cache keyword once on the devi
 Example: `?hide_header&cache` makes all views & dashboards hide the header.<br>
 This works for all query strings except for the utility strings listed below.
 
->**Note:** Do not use the query string cache if you are using Jinja templates for the options or you will get weird results.
+> [!WARNING]
+> Do not use the query string cache if you are using Jinja templates for the options or you will get weird results.
 
 **Utility Query Strings**
 
