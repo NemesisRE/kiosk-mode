@@ -14,7 +14,72 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Skip the E2E tests when only files that cannot affect them changed.
+  # When in doubt (tags, forks, unknown files, errors) the tests run
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      e2e: ${{ steps.filter.outputs.e2e }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check changed files
+        id: filter
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          BEFORE: ${{ github.event.before }}
+          # Forks get a read-only token, so skip-coverage could not report for them
+          IS_FORK: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          run_tests() { echo "$1, running the E2E tests"; echo "e2e=true" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          [[ "$REF_TYPE" == "tag" ]] && run_tests "Release tag"
+          [[ "$IS_FORK" == "true" ]] && run_tests "Pull request from a fork"
+
+          if [[ "$EVENT" == "pull_request" ]]; then
+            base="HEAD^1" # HEAD is the merge commit, its first parent is the base branch
+          else
+            base="$BEFORE"
+            git fetch --quiet --depth=1 origin "$base" || run_tests "Previous commit not available"
+          fi
+          files=$(git diff --name-only --no-renames "$base" HEAD) || run_tests "Could not list the changed files"
+          [[ -z "$files" ]] && run_tests "No changed files found"
+          echo "$files"
+
+          unrelated='^([^/]+\.md|LICENSE|AUTHORS|example\.png|images/.+|hacs\.json|renovate\.json|\.github/(ISSUE_TEMPLATE/.+|FUNDING\.yml|dependabot\.yml|release-drafter\.yml))$'
+          grep -qvE "$unrelated" <<< "$files" && run_tests "Relevant files changed"
+
+          echo "Nothing relevant changed, skipping the E2E tests"
+          echo "e2e=false" >> "$GITHUB_OUTPUT"
+
+  # coverage/coveralls is a required check that only Coveralls reports, so without
+  # this a pull request that skips the tests could never be merged
+  skip-coverage:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.e2e == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Report coverage as skipped
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state=success \
+            -f context=coverage/coveralls \
+            -f description="Skipped, no relevant files changed" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
   test:
+    needs: changes
+    # A skipped job counts as passed, so also run if the changes job failed
+    if: ${{ !cancelled() && needs.changes.outputs.e2e != 'false' }}
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout
