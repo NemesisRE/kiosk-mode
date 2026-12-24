@@ -1,48 +1,53 @@
 name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 categories:
+  # Changelog sections
   - title: '🚀 Features'
-    labels:
-      - '🌟 feature'
-      - '✨ feature-request'
-      - 'enhancement'
-      - 'request'
+    when:
+      labels:
+        - '🌟 feature'
+        - '✨ feature-request'
+        - 'enhancement'
+        - 'request'
   - title: '🛠 Fixes'
-    labels:
-      - 'fix'
-      - '🐛 bug'
+    when:
+      labels:
+        - 'fix'
+        - '🐛 bug'
   - title: '🧩 Dependencies'
-    labels:
-      - 'dependencies'
+    when:
+      labels:
+        - 'dependencies'
   - title: '⚙️ Configuration'
-    labels:
-      - 'configuration'
+    when:
+      labels:
+        - 'configuration'
   - title: '📝 Documentation'
-    labels:
-      - '📝 documentation'
+    when:
+      labels:
+        - '📝 documentation'
+  # Everything that matches no other section
   - title: '📦 Other'
-    labels: []
+  # Version bump, the highest match wins
+  - type: 'version-resolver'
+    semver-increment: 'major'
+    when:
+      labels:
+        - 'major'
+  - type: 'version-resolver'
+    semver-increment: 'minor'
+    when:
+      labels:
+        - '🌟 feature'
+        - '✨ feature-request'
+        - 'enhancement'
+        - 'request'
+        - 'minor'
+  # Everything else is a patch
+  - type: 'version-resolver'
+    semver-increment: 'patch'
 change-template: '- $CHANGE_TITLE $CHANGE_AUTHORS ($CHANGE_REFERENCE)'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
-version-resolver:
-  major:
-    labels:
-      - 'major'
-  minor:
-    labels:
-      - '🌟 feature'
-      - '✨ feature-request'
-      - 'enhancement'
-      - 'request'
-      - 'minor'
-  patch:
-    labels:
-      - 'fix'
-      - '🐛 bug'
-      - '🧩 dependencies'
-      - 'dependencies'
-      - 'patch'
-  default: patch
 template: |
   ## Changes
 
