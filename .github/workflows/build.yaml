@@ -27,7 +27,7 @@ jobs:
     needs: test
     # Also run when the tests were skipped, but not when they failed
     if: ${{ !failure() && !cancelled() }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write
       pull-requests: read

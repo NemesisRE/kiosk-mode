@@ -80,7 +80,7 @@ jobs:
     needs: changes
     # A skipped job counts as passed, so also run if the changes job failed
     if: ${{ !cancelled() && needs.changes.outputs.e2e != 'false' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
